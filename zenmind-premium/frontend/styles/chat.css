@@ -1,0 +1,72 @@
+/* Chat Specific Animations and Overrides */
+
+.thinking-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 20px;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom-left-radius: 4px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    width: fit-content;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.thinking-dots span {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.thinking-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.thinking-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* ChatGPT Style Sidebar List */
+.chat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    max-height: calc(100vh - 320px);
+    overflow-y: auto;
+}
+
+.chat-item {
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+}
+
+.chat-item.active {
+    background: var(--primary-glow);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: var(--text-main);
+    font-weight: 600;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenMind | AI Mental Health Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Left Sidebar: Controls & Settings -->
+        <aside class="sidebar">
+            <div class="card">
+                <h3><i class="fas fa-brain"></i> ZenMind</h3>
+                <div class="toggle-group">
+                    <span>Dark Mode</span>
+                    <button id="theme-toggle" class="secondary"><i class="fas fa-moon"></i></button>
+                </div>
+                <div class="toggle-group">
+                    <span>Anonymous</span>
+                    <input type="checkbox" id="anon-toggle">
+                </div>
+                <div>
+                    <label>Personality</label>
+                    <select id="personality-select">
+                        <option value="Friendly">Friendly</option>
+                        <option value="Clinical">Clinical</option>
+                        <option value="Philosophical">Philosophical</option>
+                        <option value="Direct">Direct</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Mood Tracker</h3>
+                <canvas id="moodChart"></canvas>
+            </div>
+
+            <button id="phq-btn" class="secondary" style="width: 100%;"><i class="fas fa-notes-medical"></i> Take PHQ-9 Test</button>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main id="chat-section">
+            <header style="padding: 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                <span id="chat-mode-label">AI Companion</span>
+                <div id="sentiment-indicator" style="font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; background: #f1f5f9;">Neutral</div>
+            </header>
+            <div id="chat-window">
+                <div class="message bot-message">Hello! I'm ZenMind. How are you feeling today?</div>
+            </div>
+            <div id="input-area">
+                <button id="voice-btn" class="secondary"><i class="fas fa-microphone"></i></button>
+                <input type="text" id="user-input" placeholder="Type your message here...">
+                <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Wellness Tools -->
+        <aside class="sidebar">
+            <div class="card" id="breathing-container">
+                <h3><i class="fas fa-wind"></i> Relax</h3>
+                <div class="circle" id="breath-circle"></div>
+                <p id="breath-text">Breathe in...</p>
+                <button id="start-breath" class="secondary">Start Exercise</button>
+            </div>
+
+            <div class="card" style="border: 2px solid #ef4444;">
+                <h3 style="color: #ef4444;"><i class="fas fa-life-ring"></i> Need Help?</h3>
+                <p style="font-size: 0.8rem; margin-bottom: 10px;">If you're in crisis, help is available 24/7.</p>
+                <button id="crisis-btn" style="background: #ef4444; width: 100%;">Emergency Help</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- PHQ-9 Modal -->
+    <div id="phq-modal" class="modal">
+        <div class="modal-content">
+            <h3>PHQ-9 Depression Screening</h3>
+            <div id="phq-questions"></div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button id="submit-phq">Submit</button>
+                <button id="close-phq" class="secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

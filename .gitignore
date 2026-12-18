@@ -1,0 +1,28 @@
+# Python environments and bytecode
+.venv/
+.venv-*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and local runtime data
+*.log
+chat_log.csv
+zenmind-premium/backend/data/memory/
+
+# Generated temporary Office files
+~$*.docx
+~$*.pptx
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

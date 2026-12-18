@@ -1,0 +1,16 @@
+# Core libraries
+langchain
+llama-index
+haystack
+
+# For backend server (optional but recommended)
+fastapi
+uvicorn
+
+# Additional tools
+requests
+python-dotenv
+
+# optional AI agent frameworks
+# (Install if you plan to use them; some may not be on PyPI or may require extra steps)
+autogen 

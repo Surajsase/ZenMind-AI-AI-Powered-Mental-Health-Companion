@@ -1,0 +1,61 @@
+/* Voice Companion */
+.voice-container {
+    height: calc(100vh - 250px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.voice-orb {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    filter: blur(2px);
+    box-shadow: 0 0 50px var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: orb-float 3s infinite ease-in-out;
+}
+
+@keyframes orb-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.voice-orb.active {
+    animation: orb-pulse 0.5s infinite;
+}
+
+@keyframes orb-pulse {
+    0% { transform: scale(1); box-shadow: 0 0 50px var(--primary-glow); }
+    50% { transform: scale(1.1); box-shadow: 0 0 80px var(--primary-glow); }
+    100% { transform: scale(1); box-shadow: 0 0 50px var(--primary-glow); }
+}
+
+#voice-canvas {
+    width: 100%;
+    height: 150px;
+    background: transparent;
+}
+
+.voice-status {
+    text-align: center;
+}
+
+.voice-status h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.voice-metrics {
+    display: flex;
+    gap: 20px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
